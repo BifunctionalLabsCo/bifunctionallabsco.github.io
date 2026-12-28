@@ -8,7 +8,7 @@ tags: [substack, visual-shahnameh]
 
 # Substack text: the Visual Shahnameh
 
-Post it after the website page is live, because the first line links to it.
+Post it on <https://valiantone.substack.com> after the website page is live, because the first line links to it. It is written as "I", because that Substack is personal.
 
 ## Settings
 
@@ -26,7 +26,7 @@ Paste everything below the line. Replace each image note with the named picture,
 
 ---
 
-*This page lives on our website: [bifunctional.xyz/projects/visual-shahnameh](https://bifunctional.xyz/projects/visual-shahnameh/)*
+*This page lives on the website of my studio, Bifunctional Labs: [bifunctional.xyz/projects/visual-shahnameh](https://bifunctional.xyz/projects/visual-shahnameh/)*
 
 [Image cover.jpg: A Persian carpet floating in a purple sky, with mountains, cities and rivers standing on it]
 
@@ -51,7 +51,7 @@ You can turn that world, move in close, and change the hour from night to dusk. 
 Inside a journey, the people, the animals and the hills are all made of thread. You turn the pages at your own speed. Now and then a page needs your hand: you hold to weave the world, to lift a throne, or to pull the thread between two men who do not know that they are father and son.
 
 > "I have built a high palace out of verse. Wind and rain will not bring it down."
-> Ferdowsi, in our English
+> Ferdowsi, in the English of the site
 
 ## Three journeys are open
 
@@ -71,9 +71,9 @@ They follow the order of the poem, and finishing one opens the next.
 
 Twenty more are still on the loom. Among them are a boy raised by a bird, a king who ties eagles to his chair, a prince who rides through fire, and the story of why there is chess. You can already find their places on the carpet.
 
-## Why we made it
+## Why I made it
 
-Many people have heard of the Shahnameh and never opened it. It is long, it is old, and it is easy to leave for later. We wanted a first step that feels like being told a story, so that somebody who arrives knowing nothing leaves wanting the next one.
+Many people have heard of the Shahnameh and never opened it. It is long, it is old, and it is easy to leave for later. I wanted a first step that feels like being told a story, so that somebody who arrives knowing nothing leaves wanting the next one.
 
 It is also a tribute to the poem, and to the people who have kept telling it.
 
@@ -83,14 +83,14 @@ None of it is video. Your device draws every scene as you watch, and plays the m
 
 The Persian lines come from the text on [Ganjoor](https://ganjoor.net/ferdousi/shahname), an online library of Persian poetry. The English was written for this project. It retells and shortens, so it is not a line by line translation, and no Persian reader has checked it yet.
 
-We build it with Claude, Anthropic's AI model. Zubin decides which story comes next and what is ready to open.
+I build it with Claude, Anthropic's AI model. I decide which story comes next and what is ready to open.
 
-## Help us get it right
+## Help me get it right
 
 This is early work, and criticism is welcome. A wrong word, a scene that misreads the poem, a button you could not find: send it all. If you want to do more, there is room for you.
 
-- **Readers**: play a journey and tell us what stayed with you and what did not.
-- **Translators**: hold our English against the Persian and correct it.
+- **Readers**: play a journey and tell me what stayed with you and what did not.
+- **Translators**: hold the English against the Persian and correct it.
 - **Artists**: the figures are simple on purpose, to leave room for your hand.
 - **Musicians**: bring an instrument, a melody, or a good ear for the modes.
 - **Developers**: make it run well on more devices, and help weave the next journey.

@@ -10,7 +10,19 @@ tags: [substack, website, publishing]
 
 The website is the original. Substack is a copy that reaches people by email and in the Substack app.
 
-Status: nothing is published. The address of the Bifunctional Substack is missing.
+Status: no mirrored page is published yet.
+
+## Where it goes
+
+There is no Bifunctional Substack. The mirror goes on Zubin's personal one, <https://valiantone.substack.com>. On 2026-12-28 it was called "Frequent Bayesianism", described itself as data science, and held one placeholder post from February 2021.
+
+Before the first post:
+
+- Change the name and description, or readers will expect data science and get a Persian epic and travel stories. Suggested description: "Projects and travel stories from Zubin John and Bifunctional Labs, Berlin."
+- Remove the placeholder post.
+- Check the subscriber list. Anybody on it signed up for the old topic and will get the first email.
+
+Texts there are written as "I", because it is a personal publication. The website says "we".
 
 ## The simplest way to keep both in step
 
