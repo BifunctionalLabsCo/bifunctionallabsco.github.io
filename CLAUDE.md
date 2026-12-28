@@ -42,6 +42,7 @@ Pure Astro static output (`output: 'static'`). No React, no Vue, no islands. All
 BaseLayout.astro          -- outer shell: <head>, fonts (Google Fonts CDN), Alpine.js, SiteFooter
   PostLayout.astro        -- inner shell for all travel post pages (CSS + nav/hero/author/more-section)
     expeditions/*.astro   -- individual expedition posts (props + content slots only)
+    projects/*.astro      -- project pages (same layout, own page-level styles)
     posts/*.astro         -- legacy post pages (redirect to expeditions/)
 ```
 
@@ -52,7 +53,7 @@ BaseLayout.astro          -- outer shell: <head>, fonts (Google Fonts CDN), Alpi
 
 **No shared stylesheet, no utility framework.** Every page that does not use `PostLayout` carries its own `<style is:inline>` block in `<Fragment slot="head">`. This is intentional -- pages are self-contained. When editing a page's styles, change only that file.
 
-`PostLayout` is the single exception: its `<style is:inline>` is inherited by all post pages, so changes there affect all five expedition posts at once.
+`PostLayout` is the single exception: its `<style is:inline>` is inherited by all post pages, so changes there affect all five expedition posts and the project pages at once.
 
 Reference files (not imported, not compiled -- read-only source of truth):
 - `src/theme/tokens.css` -- CSS variable definitions
@@ -86,6 +87,7 @@ Fonts loaded from Google Fonts CDN:
 | `/expeditions/innsbruck/` | `src/pages/expeditions/innsbruck.astro` |
 | `/expeditions/salzburg/` | `src/pages/expeditions/salzburg.astro` |
 | `/expeditions/verona/` | `src/pages/expeditions/verona.astro` |
+| `/projects/visual-shahnameh/` | `src/pages/projects/visual-shahnameh.astro` |
 | `/posts/travelblogpost/` | redirect 301 -> `/expeditions/bangkok/` |
 | `/impressum/` | `src/pages/impressum/index.astro` |
 | `/privacy-policy/` | `src/pages/privacy-policy/index.astro` |
@@ -103,11 +105,11 @@ CSS in `PostLayout` renders the label as centered muted text via `::after { cont
 
 ```html
 <div class="media">
-  <img src="/assets/images/filename.jpg" alt="Alt text" />
+  <img src="https://media.bifunctional.xyz/expeditions/yourslug/01.jpg" alt="Alt text" />
 </div>
 ```
 
-All images live in `public/assets/images/` and are served at `/assets/images/filename.jpg`. Images are copyright Zubin John -- not open source. See GitHub issue #2 for the planned Cloudflare R2 migration.
+Images are served from Cloudflare R2 at `https://media.bifunctional.xyz/` and are never committed (see `.gitignore` and issue #2). Folders: `brand/`, `people/`, `expeditions/<slug>/`, `projects/<slug>/`. Upload the files before the page that uses them is merged. Images are copyright Zubin John -- not open source.
 
 ### Social links (canonical)
 
@@ -130,12 +132,27 @@ All images live in `public/assets/images/` and are served at `/assets/images/fil
 5. Update the `more-cards` slot on related posts to cross-link
 6. Add an entry to `src/pages/rss.xml.js` (title, description, link, pubDate)
 
+## Creating a new project page
+
+1. Create `src/pages/projects/yourslug.astro` with `PostLayout` (see `visual-shahnameh.astro`)
+2. Upload its images to `projects/yourslug/` on R2, including an `og.jpg` of 1200 x 630
+3. Add it to the `#projects` section in `src/pages/index.astro`
+4. Add an entry to `src/pages/rss.xml.js` and a row to the routes table above
+
+There is no `/projects/` index yet: with one project it would be an empty page. `/#projects` on the homepage does that job. Add an index when there are three projects.
+
+When a new journey opens in the Visual Shahnameh, update the `journeys` list and the counts in `visual-shahnameh.astro` and the count on the homepage.
+
+## Substack mirror
+
+The website is the original and Substack is a copy, pasted by hand. The plan and the Substack texts are in `colabspace/substack/`. When a mirrored page changes, update its Substack post the same day.
+
 ## SEO / metadata
 
 `BaseLayout.astro` accepts `description`, `canonical`, `ogImage`, `ogType`, and `robots` props and renders `<meta name="description">`, canonical link, Open Graph, and Twitter card tags. `PostLayout` forwards `description`/`ogImage` through automatically (falls back to `heroSubtitle` + `location` if not set).
 
 - Sitemap: generated at build time via `@astrojs/sitemap` (`astro.config.mjs`), output to `dist/sitemap-index.xml`. The legacy `/posts/travelblogpost/` redirect is excluded via the `filter` option.
-- RSS: `src/pages/rss.xml.js`, output to `dist/rss.xml`. Manually maintained list of expedition entries -- update this file whenever a new post is added (see step 6 above).
+- RSS: `src/pages/rss.xml.js`, output to `dist/rss.xml`. Manually maintained list of expedition posts and project pages -- update this file whenever one is added.
 - Legal pages (`impressum`, `privacy-policy`, `legal-notice`) pass `robots="noindex, follow"`.
 
 ---
@@ -143,8 +160,7 @@ All images live in `public/assets/images/` and are served at `/assets/images/fil
 ## Conventions
 
 - **No em dashes** in copy. Use commas, colons, hyphens, or `&mdash;` only when genuinely needed.
-- **Absolute asset paths** (`/assets/...`), never relative (`../assets/...`), so sub-pages resolve correctly.
-- **Favicon**: `href="/assets/favicon.ico.png"` -- absolute path required in `BaseLayout`.
+- **Full image URLs** (`https://media.bifunctional.xyz/...`), never relative paths, so sub-pages resolve correctly. The favicon in `BaseLayout` comes from there too.
 - **`npm run build` before every commit.** The build is the only quality gate.
 - Brand context lives in `colabspace/Bifunctional Brand Guidelines.md` and `CONTRIBUTING.md`. Read them before making visual or copy changes.
 
