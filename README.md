@@ -24,12 +24,14 @@ src/
   layouts/
     BaseLayout.astro              - shared shell: <head>, fonts, Alpine.js CDN, footer
   pages/
-    index.astro                   - homepage (hero, services, bios, expeditions teaser)
+    index.astro                   - homepage (hero, services, bios, projects, expeditions teaser)
     expeditions/
       index.astro                 - expeditions listing page
       innsbruck.astro             - Into the Alps: Innsbruck (Oct 2021)
       salzburg.astro              - Into the Alps: Salzburg (Oct 2021)
       verona.astro                - Verona: Of Bridges & Brawls (Oct 2020)
+    projects/
+      visual-shahnameh.astro      - The Visual Shahnameh (Dec 2026)
     posts/
       travelblogpost.astro        - Bangkok Airwaves (Mar 2019)
     privacy-policy/index.astro
@@ -47,9 +49,7 @@ commands/export-diagram.md        - diagram export command definition
 .codex-plugin/plugin.json         - project-local plugin manifest
 public/
   assets/
-    images/                       - portraits and travel photos
-    favicon.ico.png
-    hero.png, logo.png, etc.
+    bifunctional.pdf              - images are not here, see "Images and assets"
 .github/workflows/deploy.yml      - CI/CD pipeline
 mcp/                              - Go MCP server and repository control plane
 colabspace/org/                   - OKF organization standards and policy
@@ -61,9 +61,7 @@ The project-local `diagram-design` plugin is inherited from [Cathryn Lavery's di
 
 ## Images and assets
 
-Image assets in `public/assets/` are copyright Zubin John and are not covered by any open source licence. The code is open; the photos and brand visuals are not.
-
-Expedition post pages currently use labeled placeholder divs where images will go. See [issue #2](https://github.com/BifunctionalLabsCo/bifunctionallabsco.github.io/issues/2) for the planned migration to Cloudflare R2.
+Image assets are served from Cloudflare R2 at `https://media.bifunctional.xyz/` and are not committed to this repository. They are copyright Zubin John and are not covered by any open source licence. The code is open; the photos and brand visuals are not.
 
 ## Contributing
 

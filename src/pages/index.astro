@@ -850,7 +850,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     /* Responsive */
     @media (max-width: 980px){
-      .two-col{ grid-template-columns: 1fr; }
+      .two-col,
+      .two-col.image-left{ grid-template-columns: 1fr; }
       .body-copy{ max-width: unset; }
       .cards{ grid-template-columns: 1fr; }
       .hero{ min-height: 520px; }
@@ -1019,6 +1020,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="media portrait-circle" aria-label="Saumya photo">
           <img src="https://media.bifunctional.xyz/people/01s.jpg" alt="Saumya placeholder image" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section panel-cream">
+    <div class="wrap">
+      <div class="two-col image-left">
+        <a class="media" href="/projects/visual-shahnameh/" aria-label="The Visual Shahnameh project page">
+          <img src="https://media.bifunctional.xyz/projects/visual-shahnameh/cover.webp" alt="A Persian carpet floating in a purple sky, with mountains, cities and rivers standing on it" loading="lazy" />
+        </a>
+
+        <div>
+          <span class="status-chip"><span class="status-chip-dot"></span>Live Project</span>
+          <h2 class="heading-small">The Visual Shahnameh</h2>
+          <div class="heading-rule"></div>
+          <p class="subcaps">THE PERSIAN BOOK OF KINGS,</p>
+          <p class="subcaps">AS A WORLD TO WALK INTO</p>
+
+          <p class="body-copy">
+            Light a lamp, watch a carpet weave itself into the lands of a thousand-year-old poem, and step into its stories. It runs in your browser, and three journeys are open so far.
+          </p>
+          <a class="section-cta section-cta-cream" href="/projects/visual-shahnameh/">See the Project</a>
         </div>
       </div>
     </div>

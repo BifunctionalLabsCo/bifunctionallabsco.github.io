@@ -1,7 +1,13 @@
 import rss from '@astrojs/rss';
 
-// Manually maintained list -- add an entry here whenever a new expedition post is published.
-const expeditions = [
+// Manually maintained list -- add an entry here whenever a new expedition post or project page is published.
+const items = [
+  {
+    title: 'The Visual Shahnameh',
+    description: 'The Persian Book of Kings, retold as a world you can walk into in your browser.',
+    link: '/projects/visual-shahnameh/',
+    pubDate: new Date('2026-12-28'),
+  },
   {
     title: 'Andaman Sands',
     description: "Phuket sunsets, rock pools, and island hopping to Ko Phi Phi on Thailand's Andaman coast.",
@@ -36,9 +42,9 @@ const expeditions = [
 
 export async function GET(context) {
   return rss({
-    title: 'Bifunctional Expeditions',
-    description: 'Travel stories from Saumya and Zubin.',
+    title: 'Bifunctional Labs',
+    description: 'Projects from the studio, and travel stories from Saumya and Zubin.',
     site: context.site,
-    items: expeditions,
+    items,
   });
 }
