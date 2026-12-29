@@ -146,7 +146,7 @@ When a new journey opens in the Visual Shahnameh, update the `journeys` list and
 
 ## Substack
 
-Substack is its own channel, not a mirror of this site. Nothing is copied there in full: each post is written for it and links back. Drafts and the rules are in `colabspace/substack/`.
+Substack is its own channel, not a mirror of this site. Nothing is copied there in full: each post is written for it and links back. The rules are in `colabspace/substack/`.
 
 ## SEO / metadata
 

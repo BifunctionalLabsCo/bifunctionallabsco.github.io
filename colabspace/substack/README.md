@@ -12,8 +12,8 @@ The posting rules live in PostPilot, on the "Valiant on Substack" line. If this 
 - No full copy of a page or post from this website or the blog. Write a new piece and link back. Substack cannot name another page as the original, so a copy could outrank it.
 - No schedule.
 
-## Texts drafted here
+## What does not need a post
 
-- [visual-shahnameh.md](visual-shahnameh.md), not published yet
+The Visual Shahnameh. Its home is its project page on the website and its own live site.
 
 Posts are pasted by hand.
