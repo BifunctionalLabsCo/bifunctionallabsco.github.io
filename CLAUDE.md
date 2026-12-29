@@ -81,6 +81,7 @@ Fonts loaded from Google Fonts CDN:
 | URL | File |
 |---|---|
 | `/` | `src/pages/index.astro` |
+| `/about/` | `src/pages/about/index.astro` |
 | `/expeditions/` | `src/pages/expeditions/index.astro` |
 | `/expeditions/andaman/` | `src/pages/expeditions/andaman.astro` |
 | `/expeditions/bangkok/` | `src/pages/expeditions/bangkok.astro` |
