@@ -1,12 +1,36 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { personId, organizationId, photo } from '../../data/person.js';
 
-const photo = 'https://media.bifunctional.xyz/people/zubin-john.jpg';
+const description = 'Zubin John is the founder of Bifunctional Labs, Co-Founder and CTO of KnowGuard AI, and volunteer Treasurer at TechLabs Berlin.';
+
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': personId,
+    name: 'Zubin John',
+    url: 'https://bifunctional.xyz/about/',
+    image: photo,
+    jobTitle: ['Founder', 'Co-Founder & CTO', 'Treasurer'],
+    description,
+    worksFor: [
+      { '@type': 'Organization', '@id': organizationId, name: 'Bifunctional Labs', url: 'https://bifunctional.xyz/' },
+      { '@type': 'Organization', name: 'KnowGuard AI', url: 'https://www.knowguardai.com/' },
+    ],
+    affiliation: { '@type': 'Organization', name: 'TechLabs Berlin', url: 'https://www.techlabs.org/' },
+    sameAs: [
+      'https://www.linkedin.com/in/zubin-john-953b4241/',
+      'https://www.instagram.com/zrjohn/',
+    ],
+  },
+};
 ---
 
 <BaseLayout
   title="Zubin John | Bifunctional Labs, Berlin"
-  description="Zubin John is the founder of Bifunctional Labs, Co-Founder and CTO of KnowGuard AI, and volunteer Treasurer at TechLabs Berlin."
+  description={description}
   ogImage={photo}
 >
   <Fragment slot="head">
@@ -92,6 +116,7 @@ const photo = 'https://media.bifunctional.xyz/people/zubin-john.jpg';
         :root{ --gutter: 18px; }
       }
     </style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(profilePage)} />
   </Fragment>
 
   <div class="wrap">
