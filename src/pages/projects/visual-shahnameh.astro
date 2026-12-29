@@ -1,28 +1,57 @@
 ---
-import PostLayout from '../../layouts/PostLayout.astro';
-import ParallaxBand from '../../components/ParallaxBand.astro';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { getProject } from '../../data/projects.js';
 
-const live = 'https://epic.bifunctional.xyz';
+const project = getProject('visual-shahnameh');
+const live = project.live.url;
 const media = 'https://media.bifunctional.xyz/projects/visual-shahnameh';
 
-// Open journeys, in the order they are played. When one opens, add it here and update the counts in the copy below.
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'how-it-works', label: 'How it works' },
+  { id: 'open', label: 'What is open' },
+  { id: 'why', label: 'Why we made it' },
+  { id: 'build', label: 'How it is made' },
+  { id: 'join', label: 'Get involved' },
+];
+
+const steps = [
+  {
+    title: 'Light the lamp',
+    image: 'lamp.webp',
+    alt: 'A mud-brick house at night with a lit window, under a red castle on a hill. The caption reads: Tus, a thousand years ago. One lamp is still lit.',
+    text: "It opens in the dark, with one small flame. Light the lamp and you are in Tus, the poet's city, where he is writing down everything his people remember. Then a carpet weaves itself outward from his house until it becomes land, with mountains, rivers, cities and a sea around them.",
+  },
+  {
+    title: 'Look around the world',
+    image: 'world.webp',
+    alt: 'The carpet world seen from above, with its lands named in English and Persian, a button to enter the first journey, and a slider for the time of day',
+    text: 'You can turn that world, move in close, and change the hour from night to dusk. Pick a journey and you dive between the knots of the carpet, into the story.',
+  },
+  {
+    title: 'Step into a story',
+    image: 'hushang.webp',
+    alt: 'Young Hushang and the old king Keyumars with lions, leopards and deer behind them at dawn',
+    text: 'Inside a journey, the people, the animals and the hills are all made of thread. You turn the pages at your own speed. Now and then a page needs your hand: you hold to weave the world, to lift a throne, or to pull the thread between two men who do not know that they are father and son.',
+  },
+];
+
+// Open journeys, in the order they are played. When one opens, add it here, update
+// the counts in the copy below and the progress in src/data/projects.js.
 const journeys = [
   {
-    order: 'First journey',
     title: 'Before the first king',
     line: 'First there was nothing. Then a world, a king on a mountain, and the first death.',
     image: 'before-the-first-king.webp',
     alt: 'A bearded king in a leopard skin stands on a green hill in front of a huge sun, with a lion, leopards and deer around him. Everything is made of thread.',
   },
   {
-    order: 'Second journey',
     title: 'Jamshid, who made the New Year',
     line: 'He gave people almost everything. Then he looked around and saw only himself.',
     image: 'jamshid.webp',
     alt: 'King Jamshid, with a halo of flames, shows two people how to weave on a tall loom.',
   },
   {
-    order: 'Third journey',
     title: 'Rostam and Sohrab',
     line: 'A father and a son meet on a battlefield. Neither knows who the other is.',
     image: 'rostam-and-sohrab.webp',
@@ -31,262 +60,134 @@ const journeys = [
 ];
 ---
 
-<PostLayout
-  pageTitle="The Visual Shahnameh | Projects"
-  heroTitle="The Visual<br>Shahnameh"
-  heroSubtitle="The Persian Book of Kings, as a world you can walk into"
-  seriesLabel="Projects"
-  heroStyle={`background-image: url('${media}/cover.webp')`}
-  date="LIVE SINCE DECEMBER 2026"
-  locationLabel="Made by"
-  location="Bifunctional Labs, in collaboration with KnowB"
-  footnote="All pictures on this page are stills from the live site."
-  moreTitle="More from Bifunctional"
-  description="The Persian Book of Kings, retold as a world you can walk into in your browser. A Bifunctional Labs project in collaboration with KnowB."
-  ogImage={`${media}/og.jpg`}
->
-  <Fragment slot="nav-left">Projects</Fragment>
-  <a slot="nav-right" class="back-btn" href="/projects/">&#8592; All Projects</a>
-
+<ProjectLayout project={project} sections={sections} note="All pictures on this page are stills from the live site.">
   <style is:inline>
-    .cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-top:28px; }
-    .cta-main{
-      display:inline-flex; align-items:center; padding:14px 28px;
-      background:var(--mint); color:var(--evergreen); border-radius:10px;
-      font-family:var(--sans); font-size:14px; font-weight:700;
-      letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
-      transition:transform .15s ease, background .15s ease;
-    }
-    .cta-main:hover{ transform:translateY(-1px); background:#33e6a3; }
-    .cta-note{ font-family:var(--serif); font-style:italic; font-size:14px; color:var(--muted); }
-    .text a:not(.cta-main){ color:var(--emerald); text-underline-offset:3px; }
+    .steps{ list-style:none; margin:40px 0 0; padding:0; counter-reset:step; }
+    .steps li{ counter-increment:step; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:32px; align-items:center; padding:32px 0; border-top:1px solid var(--line); }
+    .steps img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; }
+    .steps h3{ font-family:var(--serif); font-size:22px; font-weight:600; color:var(--emerald); margin:0 0 10px; }
+    .steps h3::before{ content:"0" counter(step); display:block; font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.16em; color:var(--soft); margin-bottom:6px; }
+    .steps p{ font-size:15px; margin:0; }
 
-    /* these two stills carry captions, so they are never cropped */
-    .stills .media{ aspect-ratio:16/9; }
+    .verse{ margin:36px 0 0; padding:28px 32px; background:var(--evergreen); color:var(--cream); border-radius:12px; border-left:4px solid var(--blush); }
+    .verse p{ font-family:var(--serif); font-style:italic; font-size:clamp(20px,2.4vw,28px); line-height:1.4; margin:0 0 10px; text-wrap:balance; }
+    .verse cite{ font-style:normal; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--mint); }
 
-    .journeys{ gap:28px 22px; }
-    .journey-order{
-      display:block; margin-top:14px; font-size:10px; font-weight:700;
-      letter-spacing:.16em; text-transform:uppercase; color:var(--emerald);
-    }
-    .journey-title{ font-family:var(--serif); font-size:20px; font-weight:600; line-height:1.25; margin:4px 0 0; }
-    .journey-line{ margin:6px 0 0; font-size:14px; line-height:1.6; }
+    .journeys{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,240px),1fr)); gap:20px; margin:28px 0; }
+    .journey{ background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .journey img{ width:100%; aspect-ratio:4/3; object-fit:cover; }
+    .journey div{ padding:16px 18px 20px; }
+    .journey h3{ font-family:var(--serif); font-size:19px; font-weight:600; line-height:1.3; margin:0 0 6px; }
+    .journey p{ font-size:14px; line-height:1.6; margin:0; }
 
-    .roles{ list-style:none; margin:24px 0 0; padding:0; }
-    .roles li{
-      display:grid; grid-template-columns:140px 1fr; gap:4px 20px;
-      padding:14px 0; border-top:1px solid var(--border);
-      font-size:15px; color:rgba(27,27,27,.85);
-    }
-    .roles li:last-child{ border-bottom:1px solid var(--border); }
-    .roles strong{ font-family:var(--serif); font-style:italic; font-weight:600; font-size:17px; color:var(--emerald); }
+    .roles{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,230px),1fr)); gap:14px; list-style:none; margin:28px 0; padding:0; }
+    .roles li{ background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--emerald); border-radius:10px; padding:18px; font-size:14px; }
+    .roles strong{ display:block; font-family:var(--serif); font-size:19px; font-weight:600; color:var(--evergreen); margin-bottom:6px; }
 
-    .parallax-band .quote.quote-sm{ text-wrap:balance; }
-    .band-source{ text-align:center; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-
-    @media (max-width:860px){
-      .roles li{ grid-template-columns:1fr; }
+    @media (max-width:760px){
+      .steps li{ grid-template-columns:1fr; gap:18px; }
     }
   </style>
 
-  <!-- INTRO -->
-  <section class="space-md">
-    <div class="text">
-      <p class="lede">
-        The Shahnameh is the Persian Book of Kings. The poet Ferdowsi finished it about a thousand years ago.
-        It starts before there was a world and ends with the fall of an empire. In between there are kings,
-        monsters, lovers, and a bird as big as a storm.
-      </p>
-      <p class="lede">
-        The Visual Shahnameh turns that poem into a place. Its lands lie on a Persian carpet, and its stories
-        are journeys you can enter from there. It runs in the browser, on a phone or a laptop. You do not need
-        to know the poem, and you do not need to read Persian.
-      </p>
-      <div class="cta-row">
-        <a class="cta-main" href={live}>Enter the world</a>
-        <span class="cta-note">Best with the sound on.</span>
-      </div>
-    </div>
+  <section class="pj-section" id="overview">
+    <h2>A poem you can walk into</h2>
+    <p class="pj-lead">
+      The Shahnameh is the Persian Book of Kings. The poet Ferdowsi finished it about a thousand years ago.
+      It starts before there was a world and ends with the fall of an empire. In between there are kings,
+      monsters, lovers, and a bird as big as a storm.
+    </p>
+    <p>
+      The Visual Shahnameh turns that poem into a place. Its lands lie on a Persian carpet, and its stories
+      are journeys you can enter from there. It runs in the browser, on a phone or a laptop. You do not need
+      to know the poem, and you do not need to read Persian. Best with the sound on.
+    </p>
   </section>
 
-  <!-- HOW IT FEELS -->
-  <section class="space-sm">
-    <div class="text">
-      <h2 class="section-title">Light the lamp</h2>
-    </div>
+  <section class="pj-section" id="how-it-works">
+    <h2>How it works</h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>
+          <img src={`${media}/${s.image}`} alt={s.alt} loading="lazy" />
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <blockquote class="verse">
+      <p>&ldquo;I have built a high palace out of verse. Wind and rain will not bring it down.&rdquo;</p>
+      <cite>Ferdowsi, in our English</cite>
+    </blockquote>
   </section>
 
-  <section class="space-sm">
-    <div class="text">
-      <p>
-        It opens in the dark, with one small flame. Light the lamp and you are in Tus, the poet's city, where
-        he is writing down everything his people remember. Then a carpet weaves itself outward from his house
-        until it becomes land, with mountains, rivers, cities and a sea around them.
-      </p>
-      <p>
-        You can turn that world, move in close, and change the hour from night to dusk. Pick a journey and you
-        dive between the knots of the carpet, into the story.
-      </p>
-    </div>
-  </section>
-
-  <section class="photo-group">
-    <div class="grid grid-2 stills">
-      <figure>
-        <div class="media"><img src={`${media}/lamp.webp`} alt="A mud-brick house at night with a lit window, under a red castle on a hill. The caption reads: Tus, a thousand years ago. One lamp is still lit." loading="lazy" /></div>
-      </figure>
-      <figure>
-        <div class="media"><img src={`${media}/world.webp`} alt="The carpet world seen from above, with its lands named in English and Persian, a button to enter the first journey, and a slider for the time of day" loading="lazy" /></div>
-      </figure>
-    </div>
-    <div class="text caption-block">
-      <figcaption>The poet's house in Tus, and the carpet world that grows out of it.</figcaption>
-    </div>
-  </section>
-
-  <section class="photo-group">
-    <div class="text">
-      <p>
-        Inside a journey, the people, the animals and the hills are all made of thread. You turn the pages at
-        your own speed. Now and then a page needs your hand: you hold to weave the world, to lift a throne, or
-        to pull the thread between two men who do not know that they are father and son.
-      </p>
-    </div>
-  </section>
-
-  <!-- PARALLAX: palace of verse -->
-  <ParallaxBand image={`${media}/hushang.webp`} alt="Young Hushang and the old king Keyumars with lions, leopards and deer behind them at dawn" minHeight="clamp(380px, 56vh, 560px)">
-    <p class="quote quote-sm">&ldquo;I have built a high palace out of verse. Wind and rain will not bring it down.&rdquo;</p>
-    <p class="band-source">Ferdowsi, in our English</p>
-  </ParallaxBand>
-
-  <!-- OPEN AND ON THE LOOM -->
-  <section class="space-sm">
-    <div class="text">
-      <h2 class="section-title">Three journeys are open</h2>
-    </div>
-  </section>
-
-  <section class="space-sm">
-    <div class="text">
-      <p>They follow the order of the poem, and finishing one opens the next.</p>
-    </div>
-  </section>
-
-  <section class="photo-group">
-    <div class="grid grid-3 journeys">
+  <section class="pj-section" id="open">
+    <h2>Three journeys are open</h2>
+    <p>They follow the order of the poem, and finishing one opens the next.</p>
+    <div class="journeys">
       {journeys.map((j) => (
-        <figure>
-          <div class="media"><img src={`${media}/${j.image}`} alt={j.alt} loading="lazy" /></div>
-          <span class="journey-order">{j.order}</span>
-          <h3 class="journey-title">{j.title}</h3>
-          <p class="journey-line">{j.line}</p>
-        </figure>
+        <article class="journey">
+          <img src={`${media}/${j.image}`} alt={j.alt} loading="lazy" />
+          <div>
+            <h3>{j.title}</h3>
+            <p>{j.line}</p>
+          </div>
+        </article>
       ))}
     </div>
+    <p>
+      Twenty more are still on the loom. Among them are a boy raised by a bird, a king who ties eagles to his
+      chair, a prince who rides through fire, and the story of why there is chess. You can already find their
+      places on the carpet.
+    </p>
   </section>
 
-  <section class="space-md">
-    <div class="text">
-      <p>
-        Twenty more are still on the loom. Among them are a boy raised by a bird, a king who ties eagles to his
-        chair, a prince who rides through fire, and the story of why there is chess. You can already find their
-        places on the carpet.
-      </p>
+  <section class="pj-section" id="why">
+    <h2>Why we made it</h2>
+    <p>
+      Many people have heard of the Shahnameh and never opened it. It is long, it is old, and it is easy to
+      leave for later. We wanted a first step that feels like being told a story, so that somebody who arrives
+      knowing nothing leaves wanting the next one.
+    </p>
+    <p>It is also a tribute to the poem, and to the people who have kept telling it.</p>
+  </section>
+
+  <section class="pj-section" id="build">
+    <h2>How it is made</h2>
+    <p>
+      None of it is video. Your device draws every scene as you watch, and plays the music note by note, in a
+      Persian mode with its quarter tones. The carpet world is built with three.js. The journeys run on an
+      engine made for this project, which draws everything as thread. It works with a keyboard and with
+      reduced motion, and after your first visit it also opens offline.
+    </p>
+    <p>
+      The Persian lines come from the text on <a href="https://ganjoor.net/ferdousi/shahname">Ganjoor</a>, an
+      online library of Persian poetry. The English was written for this project. It retells and shortens, so
+      it is not a line by line translation, and no Persian reader has checked it yet.
+    </p>
+    <p>
+      We build it with Claude, Anthropic's AI model. Zubin decides which story comes next and what is ready
+      to open.
+    </p>
+  </section>
+
+  <section class="pj-section" id="join">
+    <h2>Help us get it right</h2>
+    <p>
+      This is early work, and criticism is welcome. A wrong word, a scene that misreads the poem, a button you
+      could not find: send it all. If you want to do more, there is room for you.
+    </p>
+    <ul class="roles">
+      <li><strong>Readers</strong>Play a journey and tell us what stayed with you and what did not.</li>
+      <li><strong>Translators</strong>Hold our English against the Persian and correct it.</li>
+      <li><strong>Artists</strong>The figures are simple on purpose, to leave room for your hand.</li>
+      <li><strong>Musicians</strong>Bring an instrument, a melody, or a good ear for the modes.</li>
+      <li><strong>Developers</strong>Make it run well on more devices, and help weave the next journey.</li>
+    </ul>
+    <div class="pj-actions">
+      <a class="pj-btn pj-btn-solid" href="mailto:zubin@bifunctional.xyz?subject=The%20Visual%20Shahnameh">Write to us</a>
+      <a class="pj-btn pj-btn-line" href={live}>Play a journey first</a>
     </div>
   </section>
-
-  <!-- WHY -->
-  <section class="space-sm">
-    <div class="text">
-      <h2 class="section-title">Why we made it</h2>
-    </div>
-  </section>
-
-  <section class="space-sm">
-    <div class="text">
-      <p>
-        Many people have heard of the Shahnameh and never opened it. It is long, it is old, and it is easy to
-        leave for later. We wanted a first step that feels like being told a story, so that somebody who
-        arrives knowing nothing leaves wanting the next one.
-      </p>
-      <p>It is also a tribute to the poem, and to the people who have kept telling it.</p>
-    </div>
-  </section>
-
-  <!-- HOW -->
-  <section class="space-sm">
-    <div class="text">
-      <h2 class="section-title">How it is made</h2>
-    </div>
-  </section>
-
-  <section class="space-sm">
-    <div class="text">
-      <p>
-        None of it is video. Your device draws every scene as you watch, and plays the music note by note, in a
-        Persian mode with its quarter tones. The carpet world is built with three.js. The journeys run on an
-        engine made for this project, which draws everything as thread. It works with a keyboard and with
-        reduced motion, and after your first visit it also opens offline.
-      </p>
-      <p>
-        The Persian lines come from the text on <a href="https://ganjoor.net/ferdousi/shahname">Ganjoor</a>, an
-        online library of Persian poetry. The English was written for this project. It retells and shortens, so
-        it is not a line by line translation, and no Persian reader has checked it yet.
-      </p>
-      <p>
-        We build it with Claude, Anthropic's AI model. Zubin decides which story comes next and what is ready
-        to open.
-      </p>
-    </div>
-  </section>
-
-  <!-- HELP -->
-  <section class="space-sm">
-    <div class="text">
-      <h2 class="section-title">Help us get it right</h2>
-    </div>
-  </section>
-
-  <section class="space-sm">
-    <div class="text">
-      <p>
-        This is early work, and criticism is welcome. A wrong word, a scene that misreads the poem, a button you
-        could not find: send it all. If you want to do more, there is room for you.
-      </p>
-      <ul class="roles">
-        <li><strong>Readers</strong><span>Play a journey and tell us what stayed with you and what did not.</span></li>
-        <li><strong>Translators</strong><span>Hold our English against the Persian and correct it.</span></li>
-        <li><strong>Artists</strong><span>The figures are simple on purpose, to leave room for your hand.</span></li>
-        <li><strong>Musicians</strong><span>Bring an instrument, a melody, or a good ear for the modes.</span></li>
-        <li><strong>Developers</strong><span>Make it run well on more devices, and help weave the next journey.</span></li>
-      </ul>
-      <p>Write to <a href="mailto:zubin@bifunctional.xyz?subject=The%20Visual%20Shahnameh">zubin@bifunctional.xyz</a>.</p>
-      <div class="cta-row">
-        <a class="cta-main" href={live}>Enter the world</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- MORE CARDS -->
-  <Fragment slot="more-cards">
-    <a class="more-card" href={live}>
-      <div class="more-thumb"><img src={`${media}/nowruz.webp`} alt="" loading="lazy" /></div>
-      <p class="more-card-title">The live site</p>
-      <span class="more-card-badge">epic.bifunctional.xyz</span>
-      <p class="more-card-sub">Light the lamp and walk in</p>
-    </a>
-    <a class="more-card" href="/expeditions/">
-      <div class="more-thumb"><img src="https://media.bifunctional.xyz/expeditions/salzburg/04.jpg" alt="" loading="lazy" /></div>
-      <p class="more-card-title">Expeditions</p>
-      <span class="more-card-badge">Travel stories</span>
-      <p class="more-card-sub">The Alps, Verona, and Thailand</p>
-    </a>
-    <a class="more-card" href="/#services">
-      <div class="more-thumb"><img src="https://media.bifunctional.xyz/brand/hero.png" alt="" loading="lazy" /></div>
-      <p class="more-card-title">The studio</p>
-      <span class="more-card-badge">Work with us</span>
-      <p class="more-card-sub">Product, software, data, and design</p>
-    </a>
-  </Fragment>
-</PostLayout>
+</ProjectLayout>

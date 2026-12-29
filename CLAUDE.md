@@ -42,9 +42,14 @@ Pure Astro static output (`output: 'static'`). No React, no Vue, no islands. All
 BaseLayout.astro          -- outer shell: <head>, fonts (Google Fonts CDN), Alpine.js, SiteFooter
   PostLayout.astro        -- inner shell for all travel post pages (CSS + nav/hero/author/more-section)
     expeditions/*.astro   -- individual expedition posts (props + content slots only)
-    projects/*.astro      -- project pages (same layout, own page-level styles)
     posts/*.astro         -- legacy post pages (redirect to expeditions/)
+  ProjectShell.astro      -- shell for everything under /projects/ (top bar, shared styles)
+    ProjectLayout.astro   -- one project: header, fact sheet, framed screenshot, section menu
+      projects/<slug>.astro
+    projects/index.astro  -- the /projects/ landing page
 ```
+
+Project pages do not use `PostLayout`: that is for travel posts. Project facts (name, status, links, progress) live in `src/data/projects.js`.
 
 `BaseLayout` accepts a `head` slot for per-page `<style is:inline>` blocks.  
 `PostLayout` accepts named slots: `nav-left`, `nav-right`, `more-cards`. Default slot is the article body.
@@ -53,7 +58,7 @@ BaseLayout.astro          -- outer shell: <head>, fonts (Google Fonts CDN), Alpi
 
 **No shared stylesheet, no utility framework.** Every page that does not use `PostLayout` carries its own `<style is:inline>` block in `<Fragment slot="head">`. This is intentional -- pages are self-contained. When editing a page's styles, change only that file.
 
-`PostLayout` is the single exception: its `<style is:inline>` is inherited by all post pages, so changes there affect all five expedition posts and the project pages at once.
+`PostLayout` is the single exception: its `<style is:inline>` is inherited by all post pages, so changes there affect all five expedition posts at once. `ProjectShell` and `ProjectLayout` do the same for the project pages.
 
 Reference files (not imported, not compiled -- read-only source of truth):
 - `src/theme/tokens.css` -- CSS variable definitions
@@ -135,14 +140,13 @@ Images are served from Cloudflare R2 at `https://media.bifunctional.xyz/` and ar
 
 ## Creating a new project page
 
-1. Create `src/pages/projects/yourslug.astro` with `PostLayout` (see `visual-shahnameh.astro`)
+1. Add an entry to `src/data/projects.js`. `/projects/` lists it from there.
 2. Upload its images to `projects/yourslug/` on R2, including an `og.jpg` of 1200 x 630
-3. Add a card for it in `src/pages/projects/index.astro`, and feature it in the `#projects` section of `src/pages/index.astro` if it should lead
+3. Create `src/pages/projects/yourslug.astro` with `ProjectLayout`: pass the entry and a `sections` list, and write one `<section class="pj-section" id="...">` per item (see `visual-shahnameh.astro`)
 4. Add an entry to `src/pages/rss.xml.js` and a row to the routes table above
+5. Feature it in the `#projects` section of `src/pages/index.astro` if it should lead
 
-`/projects/` lists every project, the way `/expeditions/` lists the travel posts.
-
-When a new journey opens in the Visual Shahnameh, update the `journeys` list and the counts in `visual-shahnameh.astro` and the count on the homepage.
+When a new journey opens in the Visual Shahnameh, update the `journeys` list and the counts in `visual-shahnameh.astro`, `progress` in `src/data/projects.js`, and the count on the homepage.
 
 ## Substack mirror
 
