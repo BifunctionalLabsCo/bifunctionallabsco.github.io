@@ -87,6 +87,7 @@ Fonts loaded from Google Fonts CDN:
 | `/expeditions/innsbruck/` | `src/pages/expeditions/innsbruck.astro` |
 | `/expeditions/salzburg/` | `src/pages/expeditions/salzburg.astro` |
 | `/expeditions/verona/` | `src/pages/expeditions/verona.astro` |
+| `/projects/` | `src/pages/projects/index.astro` |
 | `/projects/visual-shahnameh/` | `src/pages/projects/visual-shahnameh.astro` |
 | `/posts/travelblogpost/` | redirect 301 -> `/expeditions/bangkok/` |
 | `/impressum/` | `src/pages/impressum/index.astro` |
@@ -136,10 +137,10 @@ Images are served from Cloudflare R2 at `https://media.bifunctional.xyz/` and ar
 
 1. Create `src/pages/projects/yourslug.astro` with `PostLayout` (see `visual-shahnameh.astro`)
 2. Upload its images to `projects/yourslug/` on R2, including an `og.jpg` of 1200 x 630
-3. Add it to the `#projects` section in `src/pages/index.astro`
+3. Add a card for it in `src/pages/projects/index.astro`, and feature it in the `#projects` section of `src/pages/index.astro` if it should lead
 4. Add an entry to `src/pages/rss.xml.js` and a row to the routes table above
 
-There is no `/projects/` index yet: with one project it would be an empty page. `/#projects` on the homepage does that job. Add an index when there are three projects.
+`/projects/` lists every project, the way `/expeditions/` lists the travel posts.
 
 When a new journey opens in the Visual Shahnameh, update the `journeys` list and the counts in `visual-shahnameh.astro` and the count on the homepage.
 

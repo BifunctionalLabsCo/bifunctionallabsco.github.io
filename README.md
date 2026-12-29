@@ -31,6 +31,7 @@ src/
       salzburg.astro              - Into the Alps: Salzburg (Oct 2021)
       verona.astro                - Verona: Of Bridges & Brawls (Oct 2020)
     projects/
+      index.astro                 - projects listing page
       visual-shahnameh.astro      - The Visual Shahnameh (Dec 2026)
     posts/
       travelblogpost.astro        - Bangkok Airwaves (Mar 2019)
