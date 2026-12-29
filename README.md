@@ -23,6 +23,10 @@ Every push to **main** automatically builds and deploys to GitHub Pages via `.gi
 src/
   layouts/
     BaseLayout.astro              - shared shell: <head>, fonts, Alpine.js CDN, footer
+    ProjectShell.astro            - shell for /projects/ and project pages
+    ProjectLayout.astro           - one project page
+  data/
+    projects.js                   - facts for every project
   pages/
     index.astro                   - homepage (hero, services, bios, projects, expeditions teaser)
     expeditions/
@@ -31,6 +35,7 @@ src/
       salzburg.astro              - Into the Alps: Salzburg (Oct 2021)
       verona.astro                - Verona: Of Bridges & Brawls (Oct 2020)
     projects/
+      index.astro                 - projects listing page
       visual-shahnameh.astro      - The Visual Shahnameh (Dec 2026)
     posts/
       travelblogpost.astro        - Bangkok Airwaves (Mar 2019)
@@ -39,6 +44,7 @@ src/
     impressum/index.astro
   components/
     SiteFooter.astro
+    BrowserFrame.astro            - a screenshot in a window frame, used by project pages
   theme/
     tokens.css                    - design tokens (CSS variables, reference only)
     global.css                    - global style reference

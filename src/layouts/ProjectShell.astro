@@ -1,0 +1,99 @@
+---
+/**
+ * The shell shared by /projects/ and every project page: top bar, base styles
+ * and the pieces both use (buttons, status, progress, framed screenshot).
+ * Deliberately separate from PostLayout, which is for travel posts.
+ */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  action?: { url: string; action: string };
+}
+
+const { title, description, ogImage, action } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage}>
+  <Fragment slot="head">
+    <style is:inline>
+    :root{
+      --ink:#1b1b1b; --soft:rgba(27,27,27,.66);
+      --night:#10231d; --evergreen:#032b22; --emerald:#00634d; --mint:#40ffb5; --blush:#ffafda;
+      --paper:#f7f5f0; --cream:#efede7; --concrete:#e4e0d8;
+      --line:rgba(27,27,27,.12);
+      --serif:"Fraunces", serif;
+      --sans:"Montserrat", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --max:1120px; --gutter:28px; --bar:60px;
+    }
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.6; }
+    img{ display:block; max-width:100%; }
+    .pj a:focus-visible, .pj-bar a:focus-visible{ outline:2px solid var(--mint); outline-offset:3px; }
+    .pj-wrap{ max-width:var(--max); margin:0 auto; padding:0 var(--gutter); }
+
+    /* top bar */
+    .pj-bar{ position:sticky; top:0; z-index:20; background:var(--evergreen); color:var(--cream); }
+    .pj-bar .pj-wrap{ display:flex; align-items:center; gap:22px; height:var(--bar); }
+    .pj-bar a{ color:inherit; text-decoration:none; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
+    .pj-bar .pj-home{ margin-right:auto; }
+    .pj-bar .pj-home span{ color:var(--mint); }
+    .pj-bar em{ font-style:normal; }
+    .pj-bar .pj-narrow{ display:none; }
+    .pj-bar .pj-bar-action{ background:var(--mint); color:var(--evergreen); padding:8px 14px; border-radius:8px; }
+
+    /* buttons */
+    .pj-actions{ display:flex; flex-wrap:wrap; gap:12px; }
+    .pj-btn{
+      display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:8px;
+      border:1.5px solid transparent; font-size:13px; font-weight:600; letter-spacing:.08em;
+      text-transform:uppercase; text-decoration:none; transition:transform .15s ease;
+    }
+    .pj-btn:hover{ transform:translateY(-1px); }
+    .pj-btn-solid{ background:var(--mint); color:var(--evergreen); }
+    .pj-btn-line{ border-color:currentColor; color:inherit; }
+
+    /* status and progress */
+    .pj-status{ display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+    .pj-status::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(64,255,181,.18); }
+    .pj-meter{ height:6px; border-radius:3px; background:rgba(127,127,127,.28); overflow:hidden; }
+    .pj-meter i{ display:block; height:100%; background:var(--mint); }
+    .pj-meter-label{ display:block; margin-top:8px; font-size:13px; }
+
+    /* a screenshot in a window frame */
+    .pj-frame{ display:block; border-radius:12px; overflow:hidden; background:var(--night); box-shadow:0 30px 70px rgba(3,43,34,.28); text-decoration:none; }
+    .pj-frame-bar{ display:flex; align-items:center; gap:7px; padding:11px 14px; color:rgba(239,237,231,.7); font-size:12px; }
+    .pj-frame-bar i{ width:9px; height:9px; border-radius:50%; background:rgba(239,237,231,.22); }
+    .pj-frame-bar span{ margin-left:10px; }
+    .pj-frame img{ width:100%; aspect-ratio:16/9; object-fit:cover; }
+
+    @media (max-width:640px){
+      :root{ --gutter:20px; }
+      .pj-bar .pj-wrap{ gap:14px; }
+      .pj-bar a{ font-size:11px; letter-spacing:.08em; }
+      .pj-bar .pj-wide{ display:none; }
+      .pj-bar .pj-narrow{ display:inline; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{ scroll-behavior:auto; }
+      .pj-btn{ transition:none; }
+    }
+    </style>
+    <slot name="head" />
+  </Fragment>
+
+  <nav class="pj-bar" aria-label="Projects">
+    <div class="pj-wrap">
+      <a class="pj-home" href="/"><span>&#9679;</span> <em class="pj-wide">Bifunctional Labs</em><em class="pj-narrow">Home</em></a>
+      <a href="/projects/">Projects</a>
+      {action && <a class="pj-bar-action" href={action.url}>{action.action}</a>}
+    </div>
+  </nav>
+
+  <main class="pj">
+    <slot />
+  </main>
+</BaseLayout>

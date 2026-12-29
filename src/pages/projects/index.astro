@@ -1,0 +1,85 @@
+---
+import ProjectShell from '../../layouts/ProjectShell.astro';
+import BrowserFrame from '../../components/BrowserFrame.astro';
+import { projects } from '../../data/projects.js';
+---
+
+<ProjectShell
+  title="Projects"
+  description="Projects from Bifunctional Labs, Berlin. Open them, try them and tell us what you find."
+  ogImage={projects[0].ogImage}
+>
+  <Fragment slot="head">
+    <style is:inline>
+    .pl-head{ padding-top:72px; padding-bottom:40px; }
+    .pl-head h1{ font-family:var(--serif); font-weight:600; font-size:clamp(44px,7vw,84px); line-height:1; margin:0; color:var(--evergreen); }
+    .pl-head p{ margin:18px 0 0; max-width:48ch; font-size:17px; color:var(--soft); }
+
+    .pl-list{ list-style:none; margin:0; padding:0; }
+    .pl-item{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:52px; align-items:center; padding:48px 0; border-top:1px solid var(--line); }
+    .pl-item:nth-child(even) .pl-shot{ order:2; }
+    .pl-meta{ display:flex; flex-wrap:wrap; gap:10px 20px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); }
+    .pl-item h2{ font-family:var(--serif); font-weight:600; font-size:clamp(28px,3.2vw,40px); line-height:1.12; margin:16px 0 12px; }
+    .pl-item h2 a{ color:var(--evergreen); text-decoration:none; }
+    .pl-item h2 a:hover{ text-decoration:underline; text-underline-offset:5px; }
+    .pl-summary{ margin:0 0 22px; font-size:15px; line-height:1.75; }
+    .pl-progress{ max-width:320px; margin-bottom:26px; }
+    .pl-progress .pj-meter i{ background:var(--emerald); }
+    .pl-item .pj-actions{ color:var(--evergreen); }
+    .pl-item .pj-btn-solid{ background:var(--evergreen); color:var(--cream); }
+
+    .pl-ask{ background:var(--concrete); padding:52px 0; margin-top:24px; }
+    .pl-ask .pj-wrap{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; }
+    .pl-ask h2{ font-family:var(--serif); font-weight:600; font-size:26px; margin:0; color:var(--evergreen); }
+    .pl-ask .pj-btn{ color:var(--evergreen); }
+
+    @media (max-width:860px){
+      .pl-head{ padding-top:44px; }
+      .pl-item{ grid-template-columns:1fr; gap:26px; padding:34px 0; }
+      .pl-item:nth-child(even) .pl-shot{ order:0; }
+    }
+    </style>
+  </Fragment>
+
+  <header class="pj-wrap pl-head">
+    <h1>Projects</h1>
+    <p>Things we build and put in the open. Try them, and tell us what you find.</p>
+  </header>
+
+  <div class="pj-wrap">
+    <ul class="pl-list">
+      {projects.map((p) => (
+        <li class="pl-item">
+          <div class="pl-shot">
+            <BrowserFrame href={`/projects/${p.slug}/`} address={p.live.label} src={p.cover.src} alt={p.cover.alt} loading="eager" />
+          </div>
+          <div>
+            <div class="pl-meta">
+              <span class="pj-status">{p.status}</span>
+              <span>{p.kind}</span>
+            </div>
+            <h2><a href={`/projects/${p.slug}/`}>{p.name}</a></h2>
+            <p class="pl-summary">{p.summary}</p>
+            {p.progress && (
+              <div class="pl-progress">
+                <div class="pj-meter" aria-hidden="true"><i style={`width:${(100 * p.progress.done) / p.progress.total}%`}></i></div>
+                <span class="pj-meter-label">{p.progress.done} of {p.progress.total} {p.progress.label}</span>
+              </div>
+            )}
+            <div class="pj-actions">
+              <a class="pj-btn pj-btn-solid" href={`/projects/${p.slug}/`}>About the project</a>
+              <a class="pj-btn pj-btn-line" href={p.live.url}>Open it</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <aside class="pl-ask">
+    <div class="pj-wrap">
+      <h2>Have something you want built?</h2>
+      <a class="pj-btn pj-btn-line" href="mailto:admin@bifunctional.xyz">Write to us</a>
+    </div>
+  </aside>
+</ProjectShell>

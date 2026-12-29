@@ -1,0 +1,147 @@
+---
+/**
+ * One project: what it is, a way to try it, its facts, then sections with a
+ * menu to jump between them. The header reads from src/data/projects.js.
+ * The default slot holds <section class="pj-section" id="..."> blocks.
+ */
+import ProjectShell from './ProjectShell.astro';
+import BrowserFrame from '../components/BrowserFrame.astro';
+
+interface Props {
+  project: any;
+  sections: { id: string; label: string }[];
+  note?: string;
+}
+
+const { project: p, sections, note } = Astro.props;
+---
+
+<ProjectShell title={`${p.name} | Projects`} description={p.description} ogImage={p.ogImage} action={p.live}>
+  <Fragment slot="head">
+    <style is:inline>
+    .pj-head{
+      background:var(--night) linear-gradient(rgba(239,237,231,.045) 1px, transparent 1px) 0 0 / 100% 44px;
+      color:var(--cream); padding:48px 0 180px;
+    }
+    .pj-head .pj-wrap{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:56px; align-items:end; }
+    .pj-kind{ display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgba(239,237,231,.62); }
+    .pj-head h1{ font-family:var(--serif); font-weight:600; font-size:clamp(42px,6.2vw,76px); line-height:1.02; margin:18px 0 0; }
+    .pj-tagline{ font-size:clamp(17px,1.8vw,21px); margin:18px 0 30px; max-width:34ch; color:rgba(239,237,231,.86); }
+
+    .pj-facts{ margin:0; border-top:1px solid rgba(239,237,231,.18); }
+    .pj-facts > div{ display:grid; grid-template-columns:96px 1fr; gap:14px; padding:11px 0; border-bottom:1px solid rgba(239,237,231,.18); }
+    .pj-facts dt{ font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--mint); padding-top:3px; }
+    .pj-facts dd{ margin:0; font-size:14px; }
+    .pj-facts .pj-meter{ margin-top:8px; }
+
+    .pj-shot{ margin-top:-140px; }
+    /* wider and weighted to the bottom, so the world shows without scrolling far */
+    .pj-shot .pj-frame img{ aspect-ratio:21/9; object-position:center bottom; }
+
+    /* section menu beside the content */
+    .pj-body{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:64px; padding-top:72px; padding-bottom:40px; }
+    .pj-menu{ position:sticky; top:calc(var(--bar) + 32px); align-self:start; }
+    .pj-menu ul{ list-style:none; margin:0; padding:0; border-left:2px solid var(--line); }
+    .pj-menu a{ display:block; margin-left:-2px; padding:8px 0 8px 16px; border-left:2px solid transparent; color:var(--soft); font-size:13px; font-weight:500; text-decoration:none; }
+    .pj-menu a:hover, .pj-menu a[aria-current="true"]{ color:var(--evergreen); border-left-color:var(--emerald); }
+
+    .pj-section{ scroll-margin-top:calc(var(--bar) + 24px); padding-bottom:80px; }
+    .pj-section > h2{ font-family:var(--serif); font-weight:600; font-size:clamp(28px,3.4vw,38px); line-height:1.15; color:var(--evergreen); margin:0 0 20px; }
+    .pj-section p{ max-width:66ch; margin:0 0 16px; font-size:16px; line-height:1.75; }
+    .pj-section p.pj-lead{ font-family:var(--serif); font-size:clamp(19px,2vw,23px); line-height:1.55; }
+    .pj-section p a, .pj-section li a{ color:var(--emerald); text-underline-offset:3px; }
+    .pj-note{ font-size:12px; color:var(--soft); border-top:1px solid var(--line); padding-top:18px; }
+
+    .pj-end{ background:var(--concrete); padding:56px 0; }
+    .pj-end .pj-wrap{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:22px; color:var(--evergreen); }
+    .pj-end h2{ font-family:var(--serif); font-weight:600; font-size:28px; margin:0; }
+    .pj-end .pj-btn-solid{ background:var(--evergreen); color:var(--cream); }
+
+    @media (max-width:900px){
+      .pj-head{ padding:44px 0 170px; }
+      .pj-head .pj-wrap{ grid-template-columns:1fr; gap:36px; }
+      .pj-shot{ margin-top:-130px; }
+      .pj-shot .pj-frame img{ aspect-ratio:16/10; }
+      .pj-body{ display:block; padding-top:0; }
+      .pj-menu{ top:var(--bar); z-index:10; margin:0 calc(var(--gutter) * -1) 36px; background:var(--cream); border-bottom:1px solid var(--line); }
+      .pj-menu ul{ display:flex; gap:20px; overflow-x:auto; padding:0 var(--gutter); border:0; }
+      .pj-menu a{ margin:0; padding:14px 0 12px; border-left:0; border-bottom:2px solid transparent; white-space:nowrap; }
+      .pj-menu a:hover, .pj-menu a[aria-current="true"]{ border-bottom-color:var(--emerald); }
+      .pj-shot{ margin-bottom:24px; }
+      .pj-section{ scroll-margin-top:calc(var(--bar) + 60px); padding-bottom:60px; }
+    }
+    </style>
+  </Fragment>
+
+  <header class="pj-head">
+    <div class="pj-wrap">
+      <div>
+        <div class="pj-kind">
+          <span class="pj-status">{p.status}</span>
+          <span>{p.kind}</span>
+        </div>
+        <h1>{p.name}</h1>
+        <p class="pj-tagline">{p.tagline}</p>
+        <div class="pj-actions">
+          <a class="pj-btn pj-btn-solid" href={p.live.url}>{p.live.action}</a>
+          <a class="pj-btn pj-btn-line" href={`#${sections[0].id}`}>Read about it</a>
+        </div>
+      </div>
+
+      <dl class="pj-facts">
+        <div><dt>Since</dt><dd><time datetime={p.since.datetime}>{p.since.label}</time></dd></div>
+        {p.facts.map(([term, value]) => (<div><dt>{term}</dt><dd>{value}</dd></div>))}
+        {p.progress && (
+          <div>
+            <dt>Progress</dt>
+            <dd>
+              {p.progress.done} of {p.progress.total} {p.progress.label}
+              <div class="pj-meter" aria-hidden="true"><i style={`width:${(100 * p.progress.done) / p.progress.total}%`}></i></div>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </header>
+
+  <div class="pj-wrap pj-shot">
+    <BrowserFrame href={p.live.url} address={p.live.label} src={p.cover.src} alt={p.cover.alt} loading="eager" />
+  </div>
+
+  <div class="pj-wrap pj-body">
+    <nav class="pj-menu" aria-label="On this page">
+      <ul>{sections.map((s) => (<li><a href={`#${s.id}`}>{s.label}</a></li>))}</ul>
+    </nav>
+    <div>
+      <slot />
+      {note && <p class="pj-note">{note}</p>}
+    </div>
+  </div>
+
+  <aside class="pj-end">
+    <div class="pj-wrap">
+      <h2>{p.live.action}</h2>
+      <div class="pj-actions">
+        <a class="pj-btn pj-btn-solid" href={p.live.url}>{p.live.label}</a>
+        <a class="pj-btn pj-btn-line" href="/projects/">All projects</a>
+      </div>
+    </div>
+  </aside>
+
+  <script is:inline>
+    // Mark the section being read in the menu. The menu works without this.
+    (() => {
+      const links = [...document.querySelectorAll('.pj-menu a')];
+      const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+      let waiting = false;
+      const mark = () => {
+        waiting = false;
+        let i = 0;
+        targets.forEach((t, n) => { if (t.getBoundingClientRect().top < innerHeight * 0.4) i = n; });
+        links.forEach((a, n) => a.setAttribute('aria-current', String(n === i)));
+      };
+      addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+      mark();
+    })();
+  </script>
+</ProjectShell>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+  address: string;
+  src: string;
+  alt: string;
+  loading?: 'lazy' | 'eager';
+}
+const { href, address, src, alt, loading = 'lazy' } = Astro.props;
+---
+
+<a class="pj-frame" href={href}>
+  <span class="pj-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{address}</span></span>
+  <img src={src} alt={alt} loading={loading} />
+</a>
