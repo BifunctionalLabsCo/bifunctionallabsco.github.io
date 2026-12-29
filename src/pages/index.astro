@@ -1,5 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { personId, organizationId } from '../data/person.js';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: 'Bifunctional Labs',
+  url: 'https://bifunctional.xyz/',
+  logo: 'https://media.bifunctional.xyz/brand/logo.png',
+  founder: { '@type': 'Person', '@id': personId, name: 'Zubin John' },
+  sameAs: ['https://bsky.app/profile/bifunctional.bsky.social'],
+};
 ---
 
 <BaseLayout
@@ -883,6 +895,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       .service-btn{ width: 100%; max-width: 320px; }
     }
     </style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
   </Fragment>
 
   <!-- HERO -->
