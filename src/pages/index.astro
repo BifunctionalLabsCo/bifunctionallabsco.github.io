@@ -496,6 +496,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       color: var(--pink);
     }
 
+    .heading-small a{ color:inherit; text-underline-offset:6px; text-decoration-thickness:1px; }
+
     /* decorative heading rule */
     .heading-rule{
       width: 40px;
@@ -983,7 +985,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="two-col">
         <div>
           <span class="status-chip"><span class="status-chip-dot"></span>Open to Projects</span>
-          <h2 class="heading-small">Hey. I'm Zubin</h2>
+          <h2 class="heading-small"><a href="/about/">Hey. I'm Zubin</a></h2>
           <div class="heading-rule"></div>
           <p class="subcaps">DATA PRACTITIONER,</p>
           <p class="subcaps">ASPIRING TECHNOLOGIST</p>
