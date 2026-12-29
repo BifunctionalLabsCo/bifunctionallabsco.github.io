@@ -149,9 +149,9 @@ Images are served from Cloudflare R2 at `https://media.bifunctional.xyz/` and ar
 
 When a new journey opens in the Visual Shahnameh, update the `journeys` list and the counts in `visual-shahnameh.astro`, `progress` in `src/data/projects.js`, and the count on the homepage.
 
-## Substack mirror
+## Substack
 
-The website is the original and Substack is a copy, pasted by hand. The plan and the Substack texts are in `colabspace/substack/`. When a mirrored page changes, update its Substack post the same day.
+Substack is its own channel, not a mirror of this site. Nothing is copied there in full: each post is written for it and links back. The rules are in `colabspace/substack/`.
 
 ## SEO / metadata
 
