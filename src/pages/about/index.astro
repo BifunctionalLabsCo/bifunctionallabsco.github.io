@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { personId, organizationId, photo } from '../../data/person.js';
+
+const description = 'Zubin John is the founder of Bifunctional Labs, Co-Founder and CTO of KnowGuard AI, and volunteer Treasurer at TechLabs Berlin.';
+
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': personId,
+    name: 'Zubin John',
+    url: 'https://bifunctional.xyz/about/',
+    image: photo,
+    jobTitle: ['Founder', 'Co-Founder & CTO', 'Treasurer'],
+    description,
+    worksFor: [
+      { '@type': 'Organization', '@id': organizationId, name: 'Bifunctional Labs', url: 'https://bifunctional.xyz/' },
+      { '@type': 'Organization', name: 'KnowGuard AI', url: 'https://www.knowguardai.com/' },
+    ],
+    affiliation: { '@type': 'Organization', name: 'TechLabs Berlin', url: 'https://www.techlabs.org/' },
+    sameAs: [
+      'https://www.linkedin.com/in/zubin-john-953b4241/',
+      'https://www.instagram.com/zrjohn/',
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title="Zubin John | Bifunctional Labs, Berlin"
+  description={description}
+  ogImage={photo}
+>
+  <Fragment slot="head">
+    <style is:inline>
+      :root{
+        --teal-400: #40ffb5;
+        --teal-600: #00634d;
+        --teal-800: #032b22;
+        --cream: #efede7;
+        --max: 1120px;
+        --gutter: 28px;
+        --serif: "Fraunces", serif;
+        --caps: "Cormorant Garamond", serif;
+        --sans: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        background: var(--cream);
+        color: var(--teal-800);
+        font-family: var(--sans);
+        line-height: 1.55;
+      }
+      a{ color: var(--teal-600); }
+      a:focus-visible{ outline:2px solid var(--teal-600); outline-offset:3px; border-radius:4px; }
+      .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+      .back{
+        display:inline-block;
+        margin-top: 24px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        text-decoration:none;
+      }
+      .about{
+        display:grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 48px;
+        align-items:start;
+        padding-top: 48px;
+        padding-bottom: 88px;
+      }
+      h1{
+        margin: 0;
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(40px, 7vw, 64px);
+        line-height: 1.05;
+        color: var(--teal-600);
+      }
+      h2{
+        margin: 36px 0 12px;
+        font-size: 13px;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+      .bio{
+        margin: 18px 0 0;
+        max-width: 52ch;
+        font-family: var(--caps);
+        font-size: 21px;
+        font-weight: 600;
+      }
+      ul{ margin:0; padding:0; list-style:none; }
+      .roles li{ padding: 10px 0; border-top: 1px solid rgba(3,43,34,.14); }
+      .links{ display:flex; flex-wrap:wrap; gap: 8px 20px; }
+      .portrait{
+        display:block;
+        width:100%;
+        height:auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      }
+      @media (max-width: 760px){
+        .about{ grid-template-columns: 1fr; gap: 32px; }
+        .portrait{ order:-1; max-width: 420px; }
+      }
+      @media (max-width: 520px){
+        :root{ --gutter: 18px; }
+      }
+    </style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(profilePage)} />
+  </Fragment>
+
+  <div class="wrap">
+    <a class="back" href="/">&larr; Bifunctional Labs</a>
+  </div>
+
+  <main class="wrap about">
+    <div>
+      <h1>Zubin John</h1>
+      <p class="bio">
+        I work across product, data, software, and early-stage venture building from Berlin.
+        Bifunctional is the commercial layer for the systems I help founders design, build, and ship.
+        I also write about technology, data, systems, and computer theory through my volunteering
+        and teaching work across Berlin's tech and community ecosystem.
+      </p>
+
+      <h2>Current roles</h2>
+      <ul class="roles">
+        <li>Founder, <a href="/">Bifunctional Labs</a></li>
+        <li>Co-Founder &amp; CTO, <a href="https://www.knowguardai.com/about">KnowGuard AI</a></li>
+        <li>Treasurer (volunteer), <a href="https://www.techlabs.org">TechLabs Berlin</a>, a volunteer-run non-profit</li>
+      </ul>
+
+      <h2>Elsewhere</h2>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/zubin-john-953b4241/" rel="me">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/zrjohn/" rel="me">Instagram</a></li>
+        <li><a href="https://blog.bifunctional.xyz">Blog</a></li>
+      </ul>
+    </div>
+
+    <img class="portrait" src={photo} alt="Zubin John" width="1200" height="1200" />
+  </main>
+</BaseLayout>

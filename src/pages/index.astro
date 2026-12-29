@@ -1,10 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { personId, organizationId } from '../data/person.js';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: 'Bifunctional Labs',
+  url: 'https://bifunctional.xyz/',
+  logo: 'https://media.bifunctional.xyz/brand/logo.png',
+  founder: { '@type': 'Person', '@id': personId, name: 'Zubin John' },
+  sameAs: ['https://bsky.app/profile/bifunctional.bsky.social'],
+};
 ---
 
 <BaseLayout
-  title="Greetings Wanderer - We are bifunctional"
-  description="A Berlin-based freelance studio guiding founders from idea to design, build, and launch. Product, software, data, and design under one compact team."
+  title="Bifunctional Labs | Berlin studio founded by Zubin John"
+  description="A Berlin-based freelance studio founded by Zubin John, guiding founders from idea to design, build, and launch. Product, software, data, and design."
 >
   <Fragment slot="head">
     <style is:inline>
@@ -496,6 +508,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       color: var(--pink);
     }
 
+    .heading-small a{ color:inherit; text-underline-offset:6px; text-decoration-thickness:1px; }
+
     /* decorative heading rule */
     .heading-rule{
       width: 40px;
@@ -881,6 +895,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       .service-btn{ width: 100%; max-width: 320px; }
     }
     </style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
   </Fragment>
 
   <!-- HERO -->
@@ -983,7 +998,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="two-col">
         <div>
           <span class="status-chip"><span class="status-chip-dot"></span>Open to Projects</span>
-          <h2 class="heading-small">Hey. I'm Zubin</h2>
+          <h2 class="heading-small"><a href="/about/">Hey. I'm Zubin John</a></h2>
           <div class="heading-rule"></div>
           <p class="subcaps">DATA PRACTITIONER,</p>
           <p class="subcaps">ASPIRING TECHNOLOGIST</p>
@@ -995,8 +1010,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <a class="section-cta section-cta-cream" href="https://blog.bifunctional.xyz">Visit My Blog</a>
         </div>
 
-        <div class="media" aria-label="Zubin photo">
-          <img src="https://media.bifunctional.xyz/people/00z.jpg" alt="Hey Zubin" />
+        <div class="media" aria-label="Zubin John photo">
+          <img src="https://media.bifunctional.xyz/people/zubin-john.jpg" alt="Zubin John" style="object-position:center 15%;" />
         </div>
       </div>
     </div>
