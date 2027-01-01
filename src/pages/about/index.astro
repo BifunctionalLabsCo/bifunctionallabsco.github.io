@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { personId, organizationId, photo } from '../../data/person.js';
 
-const description = 'Zubin John is the founder of Bifunctional Labs, Co-Founder and CTO of KnowGuard AI, and volunteer Treasurer at TechLabs Berlin.';
+const description = 'Zubin John is the founder of Bifunctional Labs, Co-Founder and CTO of KnowGuard AI, and volunteer Chief Financial Officer at TechLabs Berlin.';
 
 const profilePage = {
   '@context': 'https://schema.org',
@@ -13,7 +13,7 @@ const profilePage = {
     name: 'Zubin John',
     url: 'https://bifunctional.xyz/about/',
     image: photo,
-    jobTitle: ['Founder', 'Co-Founder & CTO', 'Treasurer'],
+    jobTitle: ['Founder', 'Co-Founder & CTO', 'Chief Financial Officer'],
     description,
     worksFor: [
       { '@type': 'Organization', '@id': organizationId, name: 'Bifunctional Labs', url: 'https://bifunctional.xyz/' },
@@ -137,7 +137,7 @@ const profilePage = {
       <ul class="roles">
         <li>Founder, <a href="/">Bifunctional Labs</a></li>
         <li>Co-Founder &amp; CTO, <a href="https://www.knowguardai.com/about">KnowGuard AI</a></li>
-        <li>Treasurer (volunteer), <a href="https://www.techlabs.org">TechLabs Berlin</a>, a volunteer-run non-profit</li>
+        <li>Chief Financial Officer (volunteer), <a href="https://www.techlabs.org">TechLabs Berlin</a>, a volunteer-run non-profit</li>
       </ul>
 
       <h2>Elsewhere</h2>
